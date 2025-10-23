@@ -1,0 +1,125 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.chat-container {
+    width: 90%;
+    max-width: 450px;
+    height: 80vh;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.chatbox {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto; /* Enables scrolling */
+    scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+/* Custom scrollbar for a nicer look */
+.chatbox::-webkit-scrollbar {
+    width: 6px;
+}
+.chatbox::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 3px;
+}
+
+.message-wrapper {
+    margin-bottom: 15px;
+    display: flex;
+    /* Animation for new messages */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message {
+    max-width: 75%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+}
+
+/* --- Sent Messages Style (User) --- */
+.sent {
+    justify-content: flex-end; /* Align to the right */
+}
+
+.sent .message {
+    background-color: #007bff; /* Blue bubble */
+    color: white;
+    border-bottom-right-radius: 5px; /* Visual flair */
+}
+
+/* --- Received Messages Style (Other) --- */
+.received {
+    justify-content: flex-start; /* Align to the left */
+}
+
+.received .message {
+    background-color: #e5e5ea; /* Light gray bubble */
+    color: #000;
+    border-bottom-left-radius: 5px; /* Visual flair */
+}
+
+
+/* Input Area Styling */
+.input-area {
+    display: flex;
+    border-top: 1px solid #eee;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+#message-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    margin-right: 10px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#message-input:focus {
+    border-color: #007bff;
+}
+
+#send-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#send-button:hover {
+    background-color: #218838;
+}
+
+#send-button:active {
+    transform: scale(0.98);
+}
